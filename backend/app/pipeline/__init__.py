@@ -1,0 +1,1 @@
+"""VideoLocalizer modular processing pipeline."""
