@@ -1,0 +1,39 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: videolocalizer-backend
+    env_file:
+      - .env
+    environment:
+      - DATA_DIR=/app/data
+      - PRESETS_DIR=/app/presets
+      - GLOSSARIES_DIR=/app/glossaries
+      - DATABASE_PATH=/app/data/videolocalizer.db
+    volumes:
+      - ./data:/app/data
+      - ./presets:/app/presets
+      - ./glossaries:/app/glossaries
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # Uncomment below if running on a Linux host with NVIDIA Container Toolkit for NVENC GPU acceleration:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu, video]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: videolocalizer-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
