@@ -1,0 +1,66 @@
+{
+  "code": "us",
+  "name": "Mỹ / Quốc tế (English)",
+  "language": "en",
+  "language_name": "English",
+  "font": {
+    "family": "Noto Sans",
+    "primary_paths": [
+      "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "C:/Windows/Fonts/arialbd.ttf",
+      "C:/Windows/Fonts/segoeuib.ttf"
+    ],
+    "cjk_required": false
+  },
+  "telop": {
+    "font_size": 48,
+    "font_color": "#FFE033",
+    "border_color": "#000000",
+    "border_width": 5,
+    "box_color": "#111111@0.78",
+    "box_border_width": 14,
+    "position": "top_left",
+    "margin_x": 44,
+    "margin_y": 38,
+    "intro_duration": 4.0,
+    "intro_font_size": 70,
+    "outro_duration": 3.0,
+    "outro_text": "THANKS FOR WATCHING! LIKE & SUBSCRIBE!",
+    "style_effect": "punchy_keyword"
+  },
+  "thumbnail": {
+    "layout": "split_bold",
+    "primary_color": "#FFE033",
+    "secondary_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_width": 12,
+    "badge_color": "#FF2E00",
+    "sunburst_rays": false,
+    "accent_color": "#00D4FF",
+    "badge_text": "NEW UPDATE"
+  },
+  "tts": {
+    "voice": "en-US-GuyNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "style": "hype_clear",
+    "description": "Giọng rõ ràng, nhấn mạnh từ khoá, phong cách game showcase Mỹ"
+  },
+  "subtitles": {
+    "font_size": 44,
+    "primary_color": "#FFFFFF",
+    "highlight_color": "#FFE033",
+    "outline_color": "#000000",
+    "outline_width": 4,
+    "back_color": "#000000@0.50",
+    "style_mode": "karaoke",
+    "alignment": 2,
+    "margin_v": 46
+  },
+  "title_style": {
+    "tone": "bold_short_keyword",
+    "hooks": ["HUGE UPDATE!", "NEW PATCH:", "INSANE"],
+    "guidelines": "Short, punchy, ALL-CAPS power keywords, direct value proposition for US gaming audience."
+  }
+}

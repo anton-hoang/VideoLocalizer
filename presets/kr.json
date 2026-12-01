@@ -1,0 +1,67 @@
+{
+  "code": "kr",
+  "name": "Hàn Quốc (Korean)",
+  "language": "ko",
+  "language_name": "Korean",
+  "font": {
+    "family": "Noto Sans CJK KR",
+    "primary_paths": [
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
+      "C:/Windows/Fonts/NotoSansCJKkr-Bold.otf",
+      "C:/Windows/Fonts/malgunbd.ttf",
+      "C:/Windows/Fonts/malgun.ttf"
+    ],
+    "cjk_required": true
+  },
+  "telop": {
+    "font_size": 46,
+    "font_color": "#1E1038",
+    "border_color": "#FFFFFF",
+    "border_width": 4,
+    "box_color": "#FF9CE3@0.92",
+    "box_border_width": 18,
+    "position": "top_left",
+    "margin_x": 44,
+    "margin_y": 38,
+    "intro_duration": 4.0,
+    "intro_font_size": 66,
+    "outro_duration": 3.0,
+    "outro_text": "시청해 주셔서 감사합니다! 구독과 좋아요 부탁드려요!",
+    "style_effect": "pastel_neon_bounce"
+  },
+  "thumbnail": {
+    "layout": "split_pastel_neon",
+    "primary_color": "#7DF9FF",
+    "secondary_color": "#FF9CE3",
+    "outline_color": "#1A0B2E",
+    "outline_width": 11,
+    "badge_color": "#A855F7",
+    "sunburst_rays": false,
+    "accent_color": "#FFE66D",
+    "badge_text": "대박 업뎃!"
+  },
+  "tts": {
+    "voice": "ko-KR-SunHiNeural",
+    "rate": "+8%",
+    "pitch": "+3Hz",
+    "style": "lively_expressive",
+    "description": "Giọng sống động, biểu cảm nhanh kiểu kênh game Hàn Quốc"
+  },
+  "subtitles": {
+    "font_size": 44,
+    "primary_color": "#FFFFFF",
+    "highlight_color": "#7DF9FF",
+    "outline_color": "#2A0A4A",
+    "outline_width": 4,
+    "back_color": "#2A0A4A@0.55",
+    "style_mode": "karaoke",
+    "alignment": 2,
+    "margin_v": 46
+  },
+  "title_style": {
+    "tone": "trendy_expressive",
+    "hooks": ["[대박 업데이트]", "[최초공개]", "미쳤다!"],
+    "guidelines": "Trendy Korean gaming slang, expressive punctuation, clear feature highlights."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "code": "ja",
+  "name": "Nhật Bản (Japanese)",
+  "language": "ja",
+  "language_name": "Japanese",
+  "font": {
+    "family": "Noto Sans CJK JP",
+    "primary_paths": [
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
+      "C:/Windows/Fonts/NotoSansCJKjp-Bold.otf",
+      "C:/Windows/Fonts/YuGothB.ttc",
+      "C:/Windows/Fonts/msgothic.ttc"
+    ],
+    "cjk_required": true
+  },
+  "telop": {
+    "font_size": 46,
+    "font_color": "#FFFFFF",
+    "border_color": "#000000",
+    "border_width": 5,
+    "box_color": "#D91E2A@0.90",
+    "box_border_width": 16,
+    "position": "top_left",
+    "margin_x": 44,
+    "margin_y": 38,
+    "intro_duration": 4.0,
+    "intro_font_size": 68,
+    "outro_duration": 3.0,
+    "outro_text": "ご視聴ありがとうございました！チャンネル登録よろしく！",
+    "style_effect": "bold_red_badge"
+  },
+  "thumbnail": {
+    "layout": "split_sunburst",
+    "primary_color": "#FFE600",
+    "secondary_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_width": 12,
+    "badge_color": "#E60012",
+    "sunburst_rays": true,
+    "accent_color": "#FF4500",
+    "badge_text": "神アプデ！"
+  },
+  "tts": {
+    "voice": "ja-JP-NanamiNeural",
+    "rate": "+12%",
+    "pitch": "+4Hz",
+    "style": "upbeat_fast",
+    "description": "Giọng tươi, nhịp nhanh, năng lượng cao kiểu YouTuber game Nhật"
+  },
+  "subtitles": {
+    "font_size": 44,
+    "primary_color": "#FFFFFF",
+    "highlight_color": "#FFE600",
+    "outline_color": "#000000",
+    "outline_width": 4,
+    "back_color": "#000000@0.55",
+    "style_mode": "karaoke",
+    "alignment": 2,
+    "margin_v": 46
+  },
+  "title_style": {
+    "tone": "energetic_exclamation",
+    "hooks": ["【速報】", "【神アプデ】", "【最新情報】"],
+    "guidelines": "Use Japanese gaming brackets like 【速報】, punchy excitement, exclamation marks, concise hook."
+  }
+}

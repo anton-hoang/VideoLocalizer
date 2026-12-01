@@ -1,0 +1,67 @@
+{
+  "code": "vn",
+  "name": "Việt Nam (Vietnamese)",
+  "language": "vi",
+  "language_name": "Vietnamese",
+  "font": {
+    "family": "Noto Sans",
+    "primary_paths": [
+      "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+      "C:/Windows/Fonts/arialbd.ttf",
+      "C:/Windows/Fonts/segoeuib.ttf",
+      "C:/Windows/Fonts/tahomabd.ttf"
+    ],
+    "cjk_required": false
+  },
+  "telop": {
+    "font_size": 46,
+    "font_color": "#FFE600",
+    "border_color": "#000000",
+    "border_width": 5,
+    "box_color": "#000000@0.75",
+    "box_border_width": 16,
+    "position": "top_left",
+    "margin_x": 44,
+    "margin_y": 38,
+    "intro_duration": 4.0,
+    "intro_font_size": 64,
+    "outro_duration": 3.0,
+    "outro_text": "Cảm ơn bạn đã xem! Nhớ Đăng ký kênh nhé!",
+    "style_effect": "vietnamese_clear_gold"
+  },
+  "thumbnail": {
+    "layout": "split_bold",
+    "primary_color": "#FFE600",
+    "secondary_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_width": 12,
+    "badge_color": "#E11D48",
+    "sunburst_rays": false,
+    "accent_color": "#22D3EE",
+    "badge_text": "CẬP NHẬT MỚI!"
+  },
+  "tts": {
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "style": "clear_energetic",
+    "description": "Giọng Việt tự nhiên, rõ dấu, nhịp vừa phải cuốn hút"
+  },
+  "subtitles": {
+    "font_size": 44,
+    "primary_color": "#FFE600",
+    "highlight_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_width": 4,
+    "back_color": "#000000@0.55",
+    "style_mode": "sentence",
+    "alignment": 2,
+    "margin_v": 48
+  },
+  "title_style": {
+    "tone": "engaging_vietnamese",
+    "hooks": ["CẬP NHẬT MỚI:", "SIÊU PHẨM UPDATE!", "TỔNG HỢP TÍNH NĂNG MỚI:"],
+    "guidelines": "Natural Vietnamese gaming terminology, crystal-clear diacritics, exciting hook without clickbait lies."
+  }
+}

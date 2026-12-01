@@ -1,0 +1,66 @@
+{
+  "game": "Default Game Glossary",
+  "description": "Bảng thuật ngữ mẫu cho game. Có thể chỉnh sửa hoặc tạo file JSON mới trong thư mục glossaries/.",
+  "terms": [
+    {
+      "source": "Shadow Blade",
+      "keep_original": true,
+      "translations": {}
+    },
+    {
+      "source": "Aether Arena",
+      "keep_original": true,
+      "translations": {}
+    },
+    {
+      "source": "Battle Pass",
+      "keep_original": false,
+      "translations": {
+        "ja": "バトルパス",
+        "en": "Battle Pass",
+        "ko": "배틀 패스",
+        "vi": "Battle Pass"
+      }
+    },
+    {
+      "source": "Boss Raid",
+      "keep_original": false,
+      "translations": {
+        "ja": "ボスレイド",
+        "en": "Boss Raid",
+        "ko": "보스 레이드",
+        "vi": "Đột kích Boss"
+      }
+    },
+    {
+      "source": "New Skin",
+      "keep_original": false,
+      "translations": {
+        "ja": "新スキン",
+        "en": "New Skin",
+        "ko": "신규 스킨",
+        "vi": "Trang phục mới"
+      }
+    },
+    {
+      "source": "Skill Tree",
+      "keep_original": false,
+      "translations": {
+        "ja": "スキルツリー",
+        "en": "Skill Tree",
+        "ko": "스킬 트리",
+        "vi": "Cây kỹ năng"
+      }
+    },
+    {
+      "source": "Season 5",
+      "keep_original": false,
+      "translations": {
+        "ja": "シーズン5",
+        "en": "Season 5",
+        "ko": "시즌 5",
+        "vi": "Mùa 5"
+      }
+    }
+  ]
+}
