@@ -109,6 +109,8 @@ async def create_batch_jobs(
     enable_thumbnail: bool = Form(True),
     enable_avatar: bool = Form(False),
     export_vertical: bool = Form(False),
+    shorts_highlights_only: bool = Form(True),
+    shorts_target_duration: int = Form(58),
     export_light: bool = Form(True),
     intro_title: str = Form(""),
     glossary_name: str = Form("default_game"),
@@ -185,6 +187,8 @@ async def create_batch_jobs(
                 enable_thumbnail=enable_thumbnail,
                 enable_avatar=enable_avatar,
                 export_vertical=export_vertical,
+                shorts_highlights_only=shorts_highlights_only,
+                shorts_target_duration=max(15, min(180, shorts_target_duration)),
                 export_light=export_light,
                 intro_title=intro_title,
                 glossary_name=glossary_name,
@@ -265,6 +269,12 @@ async def update_review(job_id: str, payload: ReviewUpdateRequest):
     job.artifacts.segments = payload.segments
     if payload.intro_title is not None:
         job.options.intro_title = payload.intro_title
+    if payload.export_vertical is not None:
+        job.options.export_vertical = payload.export_vertical
+    if payload.shorts_highlights_only is not None:
+        job.options.shorts_highlights_only = payload.shorts_highlights_only
+    if payload.shorts_target_duration is not None:
+        job.options.shorts_target_duration = max(15, min(180, payload.shorts_target_duration))
     if job.artifacts.metadata:
         if payload.titles is not None:
             job.artifacts.metadata.titles = payload.titles

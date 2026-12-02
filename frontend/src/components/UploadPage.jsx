@@ -18,7 +18,9 @@ export default function UploadPage({ presets, glossaries, onJobsCreated }) {
   const [enableThumbnail, setEnableThumbnail] = useState(true);
   const [enableAvatar, setEnableAvatar] = useState(false);
   const [exportLight, setExportLight] = useState(true);
-  const [exportVertical, setExportVertical] = useState(false);
+  const [exportVertical, setExportVertical] = useState(true);
+  const [shortsHighlightsOnly, setShortsHighlightsOnly] = useState(true);
+  const [shortsTargetDuration, setShortsTargetDuration] = useState(58);
   const [introTitle, setIntroTitle] = useState("");
   const [glossaryName, setGlossaryName] = useState(glossaries[0] || "default_game");
 
@@ -91,6 +93,8 @@ export default function UploadPage({ presets, glossaries, onJobsCreated }) {
     fd.append("enable_avatar", String(enableAvatar));
     fd.append("export_light", String(exportLight));
     fd.append("export_vertical", String(exportVertical));
+    fd.append("shorts_highlights_only", String(shortsHighlightsOnly));
+    fd.append("shorts_target_duration", String(shortsTargetDuration));
     fd.append("intro_title", introTitle);
     fd.append("glossary_name", glossaryName);
     if (useManualSegments) {
@@ -299,6 +303,33 @@ export default function UploadPage({ presets, glossaries, onJobsCreated }) {
               <input type="checkbox" checked={exportVertical} onChange={(e) => setExportVertical(e.target.checked)} />
               <span>Xuất thêm bản dọc 9:16 (TikTok / YouTube Shorts / Reels)</span>
             </label>
+
+            {exportVertical && (
+              <div style={{ paddingLeft: 24, display: "grid", gap: 8 }}>
+                <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <input
+                    type="checkbox"
+                    checked={shortsHighlightsOnly}
+                    onChange={(e) => setShortsHighlightsOnly(e.target.checked)}
+                  />
+                  <span>✨ Chỉ lấy những cảnh hay nhất để ghép Shorts ~1 phút (tự chấm chuyển động, âm thanh & chiêu thức nổi bật)</span>
+                </label>
+                {shortsHighlightsOnly && (
+                  <div>
+                    <label className="field-label">Thời lượng mục tiêu cho Shorts 9:16</label>
+                    <select
+                      value={shortsTargetDuration}
+                      onChange={(e) => setShortsTargetDuration(Number(e.target.value))}
+                    >
+                      <option value={30}>~30 giây (siêu ngắn, nhịp cực nhanh)</option>
+                      <option value={45}>~45 giây (gọn gàng)</option>
+                      <option value={58}>~58 giây (≈ 1 phút · chuẩn YouTube Shorts)</option>
+                      <option value={90}>~90 giây (Reels / TikTok dài)</option>
+                    </select>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

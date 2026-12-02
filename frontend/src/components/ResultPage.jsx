@@ -69,8 +69,8 @@ export default function ResultPage({ job }) {
               </a>
             )}
             {job.artifacts?.vertical_video && (
-              <a className="btn btn-secondary" href={artifactUrl(job.id, "vertical_video")} download>
-                ⬇ Bản dọc 9:16
+              <a className="btn btn-success" href={artifactUrl(job.id, "vertical_video")} download>
+                ⬇ {job.artifacts?.shorts_clips?.length ? "Tải Shorts 9:16 Highlight (~1p)" : "Bản dọc 9:16"}
               </a>
             )}
             {job.artifacts?.srt_path && (
@@ -119,6 +119,65 @@ export default function ResultPage({ job }) {
           )}
         </div>
       </div>
+
+      {job.artifacts?.vertical_video && (
+        <div className="card">
+          <h3>📱 Video Shorts 9:16 ({job.artifacts?.shorts_clips?.length ? "Chỉ ghép cảnh hay nhất ~1 phút" : "Toàn bộ video"})</h3>
+          <div className="grid-2" style={{ gridTemplateColumns: "minmax(220px, 280px) 1fr", alignItems: "start" }}>
+            <video
+              controls
+              src={artifactUrl(job.id, "vertical_video")}
+              style={{ width: "100%", maxHeight: 460, borderRadius: 12, background: "#000", border: "1px solid var(--border)" }}
+            />
+            <div>
+              {job.artifacts?.shorts_clips?.length > 0 ? (
+                <>
+                  <p style={{ marginTop: 0, color: "var(--muted)", fontSize: "0.88rem" }}>
+                    Đã tự chọn <strong>{job.artifacts.shorts_clips.length} cảnh hay nhất</strong> (tổng thời lượng{" "}
+                    <strong>
+                      {job.artifacts.shorts_clips.reduce((acc, c) => acc + (c.end - c.start), 0).toFixed(1)}s
+                    </strong>
+                    ) theo chuyển động, âm thanh cao trào & đánh dấu ⭐:
+                  </p>
+                  <div style={{ display: "grid", gap: 6 }}>
+                    {job.artifacts.shorts_clips.map((clip, i) => (
+                      <div
+                        key={i}
+                        style={{
+                          padding: "8px 12px",
+                          borderRadius: 8,
+                          background: "var(--panel-2)",
+                          border: "1px solid var(--border)",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 10,
+                          fontSize: "0.86rem",
+                        }}
+                      >
+                        <div>
+                          <strong style={{ color: "var(--cyan)" }}>
+                            {clip.start.toFixed(1)}s – {clip.end.toFixed(1)}s
+                          </strong>{" "}
+                          · <strong>{clip.label}</strong>
+                          {clip.reason && (
+                            <div style={{ fontSize: "0.78rem", color: "var(--muted)" }}>{clip.reason}</div>
+                          )}
+                        </div>
+                        <span className="pill" style={{ whiteSpace: "nowrap" }}>
+                          Điểm {Math.round((clip.score || 0) * 100)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <p style={{ color: "var(--muted)" }}>Bản dọc 9:16 toàn thời lượng video.</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {meta && (
         <div className="card">

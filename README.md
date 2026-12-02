@@ -16,7 +16,7 @@ Công cụ tự động bản địa hoá video game (showcase/update 1080p60, 1
   7. `subtitles`: Xuất file `.SRT` & `.VTT` riêng; tuỳ chọn in cứng bằng `.ASS` theo preset với 2 chế độ **cuốn theo câu** hoặc **karaoke từng từ/ký tự**. Phụ đề neo dưới giữa (`Alignment=2`), không đè lên telop góc trên trái.
   8. `thumbnail`: Tự chấm điểm và chọn 2–3 khung hình sắc nét, tương phản cao, có nhân vật ở giữa; ghép bìa chia đôi `1280×720` theo preset (tia xoè cho `ja`, pill neon/pastel cho `kr`...) và tự động né vùng mặt nhân vật để chữ không che mặt. Tuỳ chọn tạo ảnh đại diện kênh `800×800`.
   9. `metadata`: LLM sinh **3 phương án tiêu đề**, mô tả liệt kê tính năng mới kèm mốc thời gian, tự thêm dòng **ghi nguồn video** và ghi chú **khai báo giọng AI** (khi bật lồng tiếng), cùng bộ hashtag theo ngôn ngữ đích.
-  10. `export`: Xuất MP4 H.264 (CRF 20–21, tự dò GPU **NVENC** và quay về **libx264** nếu không có GPU), bản nén nhẹ 720p, và bản dọc **9:16** tuỳ chọn.
+  10. `export` & `highlights`: Xuất MP4 H.264 (CRF 20–21, tự dò GPU **NVENC / Intel QSV** và quay về **libx264** nếu không có GPU), bản nén nhẹ 720p, và **Shorts dọc 9:16 (~1 phút) chỉ lấy những cảnh hay nhất** (tự chấm điểm chuyển động + âm thanh cao trào + từ khoá game + các đoạn người dùng đánh dấu ⭐).
 - **Giao diện React + Vite tiếng Việt (4 trang)**:
   1. Tải nhiều video & chọn nhiều thị trường một lượt, cấu hình đầy đủ + cam kết bản quyền bắt buộc.
   2. Theo dõi tiến độ từng bước với thanh phần trăm, log trực tiếp, nút huỷ job / thử lại.

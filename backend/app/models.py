@@ -58,6 +58,7 @@ class Segment(BaseModel):
     subtitle_text: str = ""
     narration_text: str = ""
     audio_path: str | None = None
+    is_highlight: bool = False
 
     @field_validator("end")
     @classmethod
@@ -66,6 +67,14 @@ class Segment(BaseModel):
         if v <= start:
             raise ValueError("Segment end must be greater than start")
         return v
+
+
+class HighlightClip(BaseModel):
+    start: float = Field(..., ge=0.0)
+    end: float = Field(..., gt=0.0)
+    score: float = 0.0
+    label: str = ""
+    reason: str = ""
 
 
 class JobOptions(BaseModel):
@@ -80,6 +89,8 @@ class JobOptions(BaseModel):
     enable_thumbnail: bool = True
     enable_avatar: bool = False
     export_vertical: bool = False
+    shorts_highlights_only: bool = True
+    shorts_target_duration: int = Field(default=58, ge=15, le=180)
     export_light: bool = True
     intro_title: str = ""
     glossary_name: str = "default_game"
@@ -124,6 +135,7 @@ class JobArtifacts(BaseModel):
     final_video: str | None = None
     light_video: str | None = None
     vertical_video: str | None = None
+    shorts_clips: list[HighlightClip] = Field(default_factory=list)
     metadata: GeneratedMetadata | None = None
 
 
@@ -150,6 +162,9 @@ class ReviewUpdateRequest(BaseModel):
     titles: list[str] | None = None
     description: str | None = None
     hashtags: list[str] | None = None
+    export_vertical: bool | None = None
+    shorts_highlights_only: bool | None = None
+    shorts_target_duration: int | None = None
     render_immediately: bool = False
 
 

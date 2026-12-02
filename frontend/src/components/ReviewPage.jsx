@@ -4,6 +4,9 @@ import { artifactUrl, requestPreviewFrame, requestVoiceAudition, saveReview } fr
 export default function ReviewPage({ job, onRenderStarted, onSaved }) {
   const [introTitle, setIntroTitle] = useState("");
   const [segments, setSegments] = useState([]);
+  const [exportVertical, setExportVertical] = useState(true);
+  const [shortsHighlightsOnly, setShortsHighlightsOnly] = useState(true);
+  const [shortsTargetDuration, setShortsTargetDuration] = useState(58);
   const [previewUrl, setPreviewUrl] = useState("");
   const [previewLoading, setPreviewLoading] = useState(false);
   const [audioUrl, setAudioUrl] = useState("");
@@ -16,6 +19,9 @@ export default function ReviewPage({ job, onRenderStarted, onSaved }) {
     if (!job) return;
     setIntroTitle(job.options?.intro_title || "");
     setSegments(job.artifacts?.segments || []);
+    setExportVertical(Boolean(job.options?.export_vertical));
+    setShortsHighlightsOnly(job.options?.shorts_highlights_only !== false);
+    setShortsTargetDuration(job.options?.shorts_target_duration || 58);
     if (job.artifacts?.preview_frame) {
       setPreviewUrl(`${artifactUrl(job.id, "preview_frame")}?t=${Date.now()}`);
     }
@@ -33,7 +39,17 @@ export default function ReviewPage({ job, onRenderStarted, onSaved }) {
   const updateSeg = (idx, field, value) => {
     setSegments((prev) =>
       prev.map((s, i) =>
-        i === idx ? { ...s, [field]: field === "start" || field === "end" ? Number(value) : value } : s
+        i === idx
+          ? {
+              ...s,
+              [field]:
+                field === "start" || field === "end"
+                  ? Number(value)
+                  : field === "is_highlight"
+                    ? Boolean(value)
+                    : value,
+            }
+          : s
       )
     );
   };
@@ -80,6 +96,9 @@ export default function ReviewPage({ job, onRenderStarted, onSaved }) {
       await saveReview(job.id, {
         intro_title: introTitle,
         segments,
+        export_vertical: exportVertical,
+        shorts_highlights_only: shortsHighlightsOnly,
+        shorts_target_duration: shortsTargetDuration,
         render_immediately: renderNow,
       });
       if (renderNow) {
@@ -137,6 +156,56 @@ export default function ReviewPage({ job, onRenderStarted, onSaved }) {
             placeholder="Nhập tiêu đề mở đầu..."
           />
 
+          <div
+            style={{
+              marginTop: 14,
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--panel-2)",
+              border: "1px solid var(--border)",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 14,
+              alignItems: "center",
+            }}
+          >
+            <label style={{ display: "flex", gap: 6, alignItems: "center", fontWeight: 600 }}>
+              <input
+                type="checkbox"
+                checked={exportVertical}
+                onChange={(e) => setExportVertical(e.target.checked)}
+              />
+              <span>Xuất Shorts 9:16</span>
+            </label>
+            {exportVertical && (
+              <>
+                <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                  <input
+                    type="checkbox"
+                    checked={shortsHighlightsOnly}
+                    onChange={(e) => setShortsHighlightsOnly(e.target.checked)}
+                  />
+                  <span>Chỉ cắt cảnh hay nhất (~1p)</span>
+                </label>
+                {shortsHighlightsOnly && (
+                  <select
+                    style={{ width: "auto" }}
+                    value={shortsTargetDuration}
+                    onChange={(e) => setShortsTargetDuration(Number(e.target.value))}
+                  >
+                    <option value={30}>~30 giây</option>
+                    <option value={45}>~45 giây</option>
+                    <option value={58}>~58 giây (1 phút)</option>
+                    <option value={90}>~90 giây</option>
+                  </select>
+                )}
+              </>
+            )}
+            <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
+              Tích ⭐ ở bảng dưới để ghim cảnh vào Shorts (bỏ trống = tự chọn cảnh hành động hay nhất).
+            </span>
+          </div>
+
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 18 }}>
             <h3 style={{ margin: 0 }}>Bảng đoạn caption, bản dịch & lồng tiếng ({segments.length} đoạn)</h3>
             <button
@@ -167,7 +236,8 @@ export default function ReviewPage({ job, onRenderStarted, onSaved }) {
             <table className="review-table">
               <thead>
                 <tr>
-                  <th style={{ width: 120 }}>Mốc (s)</th>
+                  <th style={{ width: 64 }}>⭐ Shorts</th>
+                  <th style={{ width: 110 }}>Mốc (s)</th>
                   <th>Câu gốc & Câu dịch</th>
                   <th>Telop (trên trái) & Phụ đề (dưới giữa)</th>
                   <th style={{ width: 145 }}>Thao tác</th>
@@ -176,6 +246,15 @@ export default function ReviewPage({ job, onRenderStarted, onSaved }) {
               <tbody>
                 {segments.map((seg, idx) => (
                   <tr key={idx}>
+                    <td style={{ textAlign: "center", paddingTop: 16 }}>
+                      <input
+                        type="checkbox"
+                        title="Ưu tiên đưa đoạn này vào Shorts 9:16 (~1 phút)"
+                        checked={Boolean(seg.is_highlight)}
+                        onChange={(e) => updateSeg(idx, "is_highlight", e.target.checked)}
+                        style={{ width: 18, height: 18, cursor: "pointer" }}
+                      />
+                    </td>
                     <td>
                       <div style={{ display: "grid", gap: 4 }}>
                         <input

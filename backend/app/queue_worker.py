@@ -14,6 +14,7 @@ from app.glossary import load_glossary
 from app.models import JobRecord, JobStatus, Segment, StepStatus
 from app.pipeline.analyze import analyze_video
 from app.pipeline.export import export_videos
+from app.pipeline.highlights import create_shorts_highlights
 from app.pipeline.metadata import generate_metadata
 from app.pipeline.overlay import apply_overlay, render_preview_frame
 from app.pipeline.segment import detect_segments, is_ocr_available, is_tesseract_available
@@ -480,37 +481,77 @@ class JobQueueManager:
 
         self._check_cancel(job_id)
 
-        # Step 10: Export (H.264 CRF 20-21, light, optional 9:16 vertical)
+        # Step 10: Export (H.264 CRF 20-21, light, optional 9:16 Shorts highlights or full vertical)
         self.db.update_step(job_id, "export", StepStatus.RUNNING, 10, "Đang xuất MP4 H.264 (CRF 20), bản nén nhẹ & 9:16...", 94)
+        basename = f"{Path(job.filename).stem}_{job.market}"
+        use_shorts_highlights = bool(job.options.export_vertical and job.options.shorts_highlights_only)
         exports = export_videos(
             input_video=current_video,
             output_dir=job_dir / "exports",
-            basename=f"{Path(job.filename).stem}_{job.market}",
+            basename=basename,
             has_audio=has_audio_now,
             crf=20,
             export_light=job.options.export_light,
-            export_vertical=job.options.export_vertical,
+            export_vertical=bool(job.options.export_vertical and not use_shorts_highlights),
             copy_main_video=True,
             total_duration=meta.duration,
             on_progress=lambda pct, lbl: self.db.update_step(
                 job_id,
                 "export",
                 StepStatus.RUNNING,
-                pct,
+                min(75, pct) if use_shorts_highlights else pct,
                 f"Đang xuất {lbl} ({pct}%)...",
-                94 + int(pct * 0.05),
+                94 + int(pct * 0.04),
             ),
             cancel_check=lambda: self._check_cancel(job_id),
         )
+
+        shorts_path: Path | None = exports["vertical"]
+        shorts_clips = []
+        if use_shorts_highlights:
+            self.db.update_step(
+                job_id,
+                "export",
+                StepStatus.RUNNING,
+                78,
+                f"Đang chọn các cảnh hay nhất & ghép Shorts 9:16 (~{job.options.shorts_target_duration}s)...",
+                97,
+            )
+            shorts_out = job_dir / "exports" / f"{basename}_shorts_9x16.mp4"
+            shorts_path, shorts_clips = create_shorts_highlights(
+                input_video=current_video,
+                output_video=shorts_out,
+                meta=meta,
+                segments=job.artifacts.segments,
+                target_duration=float(job.options.shorts_target_duration),
+                has_audio=has_audio_now,
+                crf=21,
+                on_progress=lambda pct, sp: self.db.update_step(
+                    job_id,
+                    "export",
+                    StepStatus.RUNNING,
+                    78 + int(pct * 0.21),
+                    f"Đang ghép Shorts 9:16 cảnh hay nhất ({pct}%{f' · {sp}' if sp else ''})...",
+                    97 + int(pct * 0.02),
+                ),
+                cancel_check=lambda: self._check_cancel(job_id),
+            )
+
         job = self.db.get_job(job_id)
         assert job is not None
         job.artifacts.final_video = str(exports["final"]) if exports["final"] else None
         job.artifacts.light_video = str(exports["light"]) if exports["light"] else None
-        job.artifacts.vertical_video = str(exports["vertical"]) if exports["vertical"] else None
+        job.artifacts.vertical_video = str(shorts_path) if shorts_path else None
+        job.artifacts.shorts_clips = shorts_clips
         job.status = JobStatus.COMPLETED
         job.progress = 100
         self.db.save_job(job)
-        self.db.update_step(job_id, "export", StepStatus.DONE, 100, "Hoàn tất xuất video! Sẵn sàng tải xuống.", 100)
+        done_msg = (
+            f"Hoàn tất xuất video! Đã ghép Shorts 9:16 từ {len(shorts_clips)} cảnh hay nhất."
+            if shorts_clips
+            else "Hoàn tất xuất video! Sẵn sàng tải xuống."
+        )
+        self.db.update_step(job_id, "export", StepStatus.DONE, 100, done_msg, 100)
         return self.db.get_job(job_id)  # type: ignore
 
 
